@@ -1,0 +1,3 @@
+rtl/line_buffer_3x3.v
+rtl/gaussian3x3_core.v
+rtl/gaussian3x3.v

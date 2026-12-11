@@ -1,0 +1,5 @@
+# NAME TOP FPGA_CLK_NS ASIC_CLK_NS PARAMS (comma-separated, Verilog literals allowed)
+core_dw8 gaussian3x3_core 2.5 0.3 DW=8
+w256 gaussian3x3 2.5 0.3 DW=8,IMG_W=256,IMG_H=256,PAD=1
+w640 gaussian3x3 2.5 0.3 DW=8,IMG_W=640,IMG_H=480,PAD=1
+w1920 gaussian3x3 2.5 0.3 DW=8,IMG_W=1920,IMG_H=1080,PAD=1
