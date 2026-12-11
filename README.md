@@ -101,13 +101,13 @@ on the CMC Microsystems VCAD cloud. The `core_dw8` row is the kernel datapath al
 <!-- PPA-TABLE:BEGIN -->
 | Config | Parameters | Vivado LUT | Vivado FF | Vivado Fmax (MHz) | Agilex 3 ALM | Agilex 3 FF | Agilex 3 Fmax (MHz) | ASAP7 area (µm²) | ASAP7 Fmax (MHz) | ASAP7 power (µW) |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| `core_dw8` | DW=8 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w256` | DW=8, IMG_W=256, IMG_H=256, PAD=1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w640` | DW=8, IMG_W=640, IMG_H=480, PAD=1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w1920` | DW=8, IMG_W=1920, IMG_H=1080, PAD=1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| `core_dw8` | DW=8 | 48 | 37 | 368 | 106 | 77 | 252 | 69.5 | 3,335 | 649.4 |
+| `w256` | DW=8, IMG_W=256, IMG_H=256, PAD=1 | 239 (67 as RAM) | 223 | 366 | 182, 1 M20K | 323 | 252 | 2,371.7 | 2,934 | 17,725.2 |
+| `w640` | DW=8, IMG_W=640, IMG_H=480, PAD=1 | 191 (3 as RAM), 1 BRAM | 214 | 377 | 195, 1 M20K | 329 | 252 | 5,731.2 | 2,941 | 43,069.1 |
+| `w1920` | DW=8, IMG_W=1920, IMG_H=1080, PAD=1 | 205 (3 as RAM), 1 BRAM | 220 | 374 | 215, 2 M20K | 358 | 252 | 16,625.8 | 2,518 | 127,220.2 |
 
-- **Vivado**: Vivado, part `xczu7ev-ffvc1156-2-e`, out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit.
-- **Agilex 3**: Quartus Prime Pro, part `Agilex 3`, all ports except the clock as virtual pins, restricted Fmax from the timing analyzer.
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e`, out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit.
+- **Agilex 3**: Quartus Pro 26.1.0 Build 110, part `A3CU135BB23CE6S`, all ports except the clock as virtual pins, restricted Fmax from the timing analyzer.
 - **ASAP7**: Design Compiler `compile_ultra`, ASAP7 7.5T RVT TT 0.7V 25C predictive 7 nm library. Synthesis only (no placement or wires), so the Fmax is optimistic. Power uses the tool's default switching activity, so treat it as a relative figure.
 - n/a means the run is missing or failed. Raw reports stay on the VM; the CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
