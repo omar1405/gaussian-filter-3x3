@@ -106,7 +106,7 @@ on the CMC Microsystems VCAD cloud. The `core_dw8` row is the kernel datapath al
 | `w640` | DW=8, IMG_W=640, IMG_H=480, PAD=1 | 191 (3 as RAM), 1 BRAM | 214 | 377 | 195, 1 M20K | 329 | 252 | 5,731.2 | 2,941 | 43,069.1 |
 | `w1920` | DW=8, IMG_W=1920, IMG_H=1080, PAD=1 | 205 (3 as RAM), 1 BRAM | 220 | 374 | 215, 2 M20K | 358 | 252 | 16,625.8 | 2,518 | 127,220.2 |
 
-- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e`, out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit.
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e`, out-of-context, placed and routed. Fmax is the lowest of three limits: the worst logic path, 1 / (clock period − WNS); the minimum clock period of the cells used, from the pulse-width checks of the timing report; and the 775 MHz limit of the clock buffer (DS925, speed grade -2), which an out-of-context run does not contain.
 - **Agilex 3**: Quartus Pro 26.1.0 Build 110, part `A3CU135BB23CE6S`, all ports except the clock as virtual pins, restricted Fmax from the timing analyzer.
 - **ASAP7**: Design Compiler `compile_ultra`, ASAP7 7.5T RVT TT 0.7V 25C predictive 7 nm library. Synthesis only (no placement or wires), so the Fmax is optimistic. Power uses the tool's default switching activity, so treat it as a relative figure.
 - n/a means the run is missing or failed. Raw reports stay on the VM; the CSV files are in [`ppa/results/`](ppa/results/).

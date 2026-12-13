@@ -12,6 +12,10 @@ import re
 import sys
 
 
+# Clock-buffer limit per part: BUFGCE FMAX, DS925, speed grade -2 at 0.85 V.
+BUFG_FMAX_MHZ = {"xczu7ev-ffvc1156-2-e": 775.0}
+
+
 def read(path):
     try:
         with open(path, errors="replace") as f:
@@ -58,15 +62,30 @@ def vivado(d):
         if len(vals) >= 9:
             wpws = num(vals[8])
     fmax = 1000.0 / (clk - wns) if clk and wns is not None and clk - wns > 0 else None
-    if wpws is not None and clk and fmax:
-        # Clock-network pulse-width limit (BUFG/clock pin minimum period):
-        # the clock cannot run faster than this, however short the logic is.
-        fmax = min(fmax, 1000.0 / (clk - wpws))
+    # The clock cannot run faster than the cells allow, however short the logic
+    # is. Vivado lists that in "Pulse Width Checks": a minimum period per cell
+    # type (flip-flop, LUT RAM, block RAM, UltraRAM, DSP) and minimum high and
+    # low pulse widths, which are two per period.
+    min_period = 0.0
+    for kind, req in re.findall(r"^(Min Period|Low Pulse Width|High Pulse Width)\s+\S+\s+\S+\s+\S+\s+([\d.]+)\s",
+                                tim, re.M):
+        min_period = max(min_period, float(req) * (1.0 if kind == "Min Period" else 2.0))
+    # An out-of-context run has no clock buffer, so its limit is added here:
+    # FMAX of BUFGCE in the device data sheet (DS925 for Zynq UltraScale+).
+    buf = BUFG_FMAX_MHZ.get(s.get("part", "").lower())
+    if fmax:
+        if min_period:
+            fmax = min(fmax, 1000.0 / min_period)
+        if buf:
+            fmax = min(fmax, buf)
+    dyn = re.search(r"Dynamic \(W\)\s*\|\s*([\d.]+)", pwr)
+    sta = re.search(r"Device Static \(W\)\s*\|\s*([\d.]+)", pwr)
     dyn = re.search(r"Dynamic \(W\)\s*\|\s*([\d.]+)", pwr)
     sta = re.search(r"Device Static \(W\)\s*\|\s*([\d.]+)", pwr)
     return {
         "part": s.get("part", ""), "tool": "Vivado " + s.get("version", ""),
         "clock_ns": clk, "wns_ns": wns, "wpws_ns": wpws,
+        "min_period_ns": min_period or "", "clock_buffer_fmax_mhz": buf or "",
         "fmax_mhz": round(fmax, 1) if fmax else "",
         "lut": util_row(util, "CLB LUTs") or util_row(util, "Slice LUTs"),
         "lutram": util_row(util, "LUT as Memory"),

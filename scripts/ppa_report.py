@@ -88,8 +88,10 @@ def table():
     notes = [
         "",
         f"- **Vivado**: {any_v.get('tool', 'Vivado')}, part `{any_v.get('part', 'xczu7ev-ffvc1156-2-e')}`, "
-        "out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock "
-        "pulse-width limit.",
+        "out-of-context, placed and routed. Fmax is the lowest of three limits: the worst logic path, "
+        "1 / (clock period − WNS); the minimum clock period of the cells used, from the pulse-width checks "
+        "of the timing report; and the 775 MHz limit of the clock buffer (DS925, speed grade -2), which an "
+        "out-of-context run does not contain.",
         f"- **Agilex 3**: {any_q.get('tool', 'Quartus Prime Pro')}, part `{any_q.get('part', 'Agilex 3')}`, "
         "all ports except the clock as virtual pins, restricted Fmax from the timing analyzer.",
         f"- **ASAP7**: Design Compiler `compile_ultra`, {any_d.get('library', 'ASAP7 7.5T RVT TT 0.7V 25C')} "
